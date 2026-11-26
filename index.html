@@ -237,13 +237,16 @@
     return String(s).replace(/[&<>"']/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]; });
   }
 
+  function downloadLabel(){
+    return selectedQuality.indexOf("MP3") !== -1 ? "Download · MP3" : "Download · " + wantedQualityLabel();
+  }
   /* Quality pills */
   document.querySelectorAll("#qualities .q").forEach(function(btn){
     btn.addEventListener("click", function(){
       document.querySelectorAll("#qualities .q").forEach(function(b){ b.classList.remove("active"); });
       btn.classList.add("active");
       selectedQuality = btn.getAttribute("data-q");
-      if (current) dlLabel.textContent = "Download · " + wantedQualityLabel();
+      if (current) dlLabel.textContent = downloadLabel();
     });
   });
   exampleBtn.addEventListener("click", function(){
@@ -355,7 +358,7 @@
     saveGuide.classList.remove("show");
     setDlStatus("", "");
     dlBtn.disabled = false;
-    dlLabel.textContent = "Download \u00b7 " + wantedQualityLabel();
+    dlLabel.textContent = downloadLabel();
     result.classList.add("show");
   }
 
