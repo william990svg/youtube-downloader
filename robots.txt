@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://william990svg.github.io/youtube-downloader/sitemap.xml

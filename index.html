@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube Video Downloader — Download YouTube Videos in HD MP4 &amp; MP3 Free</title>
+<meta name="description" content="Download any YouTube video in HD MP4 (1080p, 720p, 480p, 360p) or convert it to MP3 audio. Free, no sign-up, no watermark. Paste a YouTube link and download.">
+<meta name="keywords" content="youtube downloader, download youtube video, youtube to mp4, youtube to mp3, youtube video download free">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="YouTube Video Downloader — Download YouTube Videos in HD MP4 &amp; MP3 Free">
+<meta property="og:description" content="Paste a YouTube link, pick a quality, download. Free, no sign-up, no watermark.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='5' fill='%23ff0000'/><path d='M10 8.5v7l6-3.5z' fill='white'/></svg>">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#f9f9f9;color:#0f0f0f;line-height:1.5}
+  a{color:#065fd4;text-decoration:none}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 48px}
+  header{padding:22px 0 6px;text-align:center}
+  .logo{display:inline-flex;align-items:center;gap:9px;font-size:22px;font-weight:800;letter-spacing:-.3px}
+  .logo .play{width:34px;height:24px;background:#ff0000;border-radius:6px;display:inline-flex;align-items:center;justify-content:center}
+  .logo .play svg{width:14px;height:14px;fill:#fff}
+  .logo em{font-style:normal;color:#ff0000}
+  .tagline{margin-top:6px;color:#606060;font-size:15px}
+  h1{font-size:26px;line-height:1.25;text-align:center;margin:18px 0 6px;letter-spacing:-.4px}
+  .sub{text-align:center;color:#606060;font-size:15px;margin-bottom:20px}
+  .card{background:#fff;border:1px solid #e5e5e5;border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  form{display:flex;gap:8px}
+  #input{flex:1;min-width:0;padding:13px 14px;font-size:16px;border:1.5px solid #ccc;border-radius:10px;outline:none}
+  #input:focus{border-color:#ff0000}
+  #fetchBtn{padding:13px 20px;font-size:16px;font-weight:700;color:#fff;background:#ff0000;border:none;border-radius:10px;cursor:pointer;white-space:nowrap}
+  #fetchBtn:hover{background:#cc0000}
+  .example{margin-top:10px;font-size:13.5px;color:#606060}
+  .example button{background:none;border:none;color:#065fd4;cursor:pointer;font-size:13.5px;padding:0;text-decoration:underline}
+  .error{display:none;margin-top:12px;padding:11px 13px;background:#fdecea;color:#b3261e;border-radius:9px;font-size:14.5px}
+  .error.show{display:block}
+  .label{font-size:13px;font-weight:700;color:#606060;text-transform:uppercase;letter-spacing:.5px;margin:16px 2px 8px}
+  .qualities{display:flex;flex-wrap:wrap;gap:8px}
+  .q{padding:9px 15px;border:1.5px solid #ddd;background:#fff;border-radius:999px;font-size:14.5px;font-weight:600;cursor:pointer}
+  .q:hover{border-color:#ff0000;color:#ff0000}
+  .q.active{background:#ff0000;border-color:#ff0000;color:#fff}
+  #result{display:none;margin-top:18px}
+  #result.show{display:block}
+  .preview{display:flex;gap:14px}
+  .thumb{width:168px;min-width:168px;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb .ph{color:#fff;font-size:13px;padding:8px;text-align:center}
+  .rinfo{min-width:0;flex:1}
+  .badge{display:inline-block;background:#ff0000;color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px}
+  .type{display:inline-block;color:#606060;font-size:12.5px;margin-left:6px}
+  #rTitle{font-size:16.5px;font-weight:700;margin:7px 0 4px;word-break:break-word}
+  #rSub{font-size:13.5px;color:#606060}
+  #rSub b{color:#0f0f0f}
+  .pill{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;color:#0f7b0f;background:#e6f4ea;padding:3px 9px;border-radius:999px}
+  .actions{margin-top:14px;display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+  #dlBtn{padding:13px 22px;font-size:16px;font-weight:700;color:#fff;background:#ff0000;border:none;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+  #dlBtn:hover{background:#cc0000}
+  #dlBtn:disabled{opacity:.6;cursor:wait}
+  .spinner{width:16px;height:16px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;display:inline-block}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .ghost{padding:12px 16px;font-size:14.5px;font-weight:600;color:#0f0f0f;background:#fff;border:1.5px solid #ddd;border-radius:10px;cursor:pointer}
+  .ghost:hover{border-color:#0f0f0f}
+  #directBtn{display:none}
+  .dl-status{display:none;margin-top:13px;padding:11px 13px;border-radius:9px;font-size:14.5px}
+  .dl-status.show{display:block}
+  .dl-status.loading{background:#e8f0fe;color:#1a56db}
+  .dl-status.success{background:#e6f4ea;color:#137333}
+  .dl-status.error{background:#fdecea;color:#b3261e}
+  #saveGuide{display:none;margin-top:14px;padding:14px;background:#fff8e1;border:1px solid #ffe082;border-radius:10px}
+  #saveGuide.show{display:block}
+  #saveGuide h3{font-size:15px;margin-bottom:6px}
+  #saveGuide ol{margin-left:20px;font-size:14.5px;color:#3c3c3c}
+  #saveGuide li{margin:4px 0}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#0f0f0f;color:#fff;padding:11px 18px;border-radius:999px;font-size:14.5px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  section{margin-top:30px}
+  section h2{font-size:19px;margin-bottom:10px;letter-spacing:-.3px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .step{background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:14px}
+  .step .n{width:28px;height:28px;border-radius:50%;background:#ff0000;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px;margin-bottom:8px}
+  .step b{display:block;font-size:14.5px;margin-bottom:3px}
+  .step p{font-size:13.5px;color:#606060}
+  details{background:#fff;border:1px solid #e5e5e5;border-radius:10px;padding:13px 15px;margin-bottom:8px}
+  details summary{font-weight:700;font-size:14.5px;cursor:pointer}
+  details p{font-size:14px;color:#3c3c3c;margin-top:7px}
+  footer{margin-top:34px;text-align:center;color:#909090;font-size:13px}
+  footer p{margin:4px 0}
+  .recent{margin-top:22px}
+  .recent h3{font-size:15px;margin-bottom:8px}
+  .recent-item{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #e5e5e5;border-radius:10px;padding:10px 12px;margin-bottom:7px}
+  .r-url{font-size:13.5px;word-break:break-all}
+  .r-sub{font-size:12.5px;color:#606060}
+  .r-act{margin-left:auto;background:none;border:none;cursor:pointer;color:#606060;font-size:13px;white-space:nowrap}
+  #recentEmpty{color:#909090;font-size:13.5px}
+  #clearRecent{display:none;background:none;border:none;color:#b3261e;cursor:pointer;font-size:13px;margin-top:2px}
+  @media (max-width:560px){
+    h1{font-size:22px}
+    form{flex-direction:column}
+    #fetchBtn{width:100%}
+    .preview{flex-direction:column}
+    .thumb{width:100%;min-width:0}
+    .steps{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span> YouTube <em>Downloader</em></div>
+    <div class="tagline">Free YouTube video downloader — no sign-up, no watermark</div>
+  </header>
+
+  <h1>Download YouTube Videos in HD MP4 &amp; MP3</h1>
+  <p class="sub">Paste a YouTube link, pick a quality, and download. Works for videos, Shorts and music videos.</p>
+
+  <div class="card">
+    <form id="form">
+      <input id="input" type="url" inputmode="url" placeholder="Paste a YouTube link here — e.g. https://www.youtube.com/watch?v=..." autocomplete="off" spellcheck="false">
+      <button id="fetchBtn" type="submit">Fetch</button>
+    </form>
+    <div class="example">Try it: <button type="button" id="exampleBtn">https://www.youtube.com/watch?v=dQw4w9WgXcQ</button></div>
+    <div class="error" id="errorMsg"></div>
+
+    <div class="label">Download quality</div>
+    <div class="qualities" id="qualities">
+      <button type="button" class="q active" data-q="HD 1080p · MP4">1080p</button>
+      <button type="button" class="q" data-q="HD 720p · MP4">720p</button>
+      <button type="button" class="q" data-q="480p · MP4">480p</button>
+      <button type="button" class="q" data-q="360p · MP4">360p</button>
+      <button type="button" class="q" data-q="MP3 · Audio">MP3</button>
+    </div>
+
+    <div id="result">
+      <div class="preview" id="preview">
+        <div class="thumb" id="thumbBox"><span class="ph" id="thumbPh">YouTube</span><img id="rThumb" alt="" style="display:none"></div>
+        <div class="rinfo">
+          <span class="badge" id="pBadge">YouTube</span><span class="type" id="pType">Video</span>
+          <div id="rTitle">Loading video details…</div>
+          <div id="rSub"></div>
+          <span class="pill" id="validPillText">Link checked</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="dlBtn" type="button"><span id="dlLabel">Download · 1080p</span></button>
+        <a class="ghost" id="directBtn" href="#" target="_blank" rel="noopener">Open direct file</a>
+        <button class="ghost" id="copyBtn" type="button">Copy link</button>
+        <a class="ghost" id="openBtn" href="#" target="_blank" rel="noopener">Open on YouTube</a>
+      </div>
+      <div class="dl-status" id="dlStatus"></div>
+      <div id="saveGuide">
+        <h3 id="guideTitle">Save this video</h3>
+        <ol id="guideSteps"></ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="recent" id="recentWrap">
+    <h3>Recent downloads</h3>
+    <div id="recentEmpty">No downloads yet — your recent downloads will show here.</div>
+    <div id="recentList"></div>
+    <button id="clearRecent" type="button">Clear recent</button>
+  </div>
+
+  <section>
+    <h2>How to download a YouTube video</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><b>Copy the link</b><p>Open the YouTube video, tap Share, then Copy link.</p></div>
+      <div class="step"><div class="n">2</div><b>Paste it here</b><p>Paste the link in the box above and tap Fetch, then pick a quality.</p></div>
+      <div class="step"><div class="n">3</div><b>Download</b><p>Tap Download and the file saves to your phone or computer.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Frequently asked questions</h2>
+    <details>
+      <summary>Is it free?</summary>
+      <p>Yes — downloading is completely free. No account, no sign-up, no watermark on the video.</p>
+    </details>
+    <details>
+      <summary>Which qualities can I download?</summary>
+      <p>1080p, 720p, 480p and 360p in MP4, plus MP3 audio. If the quality you picked isn't available for a video, the site downloads the best available quality and tells you.</p>
+    </details>
+    <details>
+      <summary>Why do some videos fail to download?</summary>
+      <p>Some videos need a signed-in YouTube session (YouTube shows "Sign in to confirm you're not a bot"), and age-restricted or private videos can't be downloaded. If a video fails, try 360p or MP3 — those work more often. Very long videos can also take longer to prepare.</p>
+    </details>
+    <details>
+      <summary>Do you store my videos or links?</summary>
+      <p>No. Links are sent to the download servers only to fetch your video, and your recent downloads list is saved only in your own browser.</p>
+    </details>
+    <details>
+      <summary>Can I download Shorts?</summary>
+      <p>Yes — paste a Shorts link the same way. It downloads as a normal vertical MP4 video.</p>
+    </details>
+  </section>
+
+  <footer>
+    <p>YouTube Video Downloader — download YouTube videos for personal use.</p>
+    <p>Respect creators' copyright. This site is not affiliated with YouTube or Google.</p>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  "use strict";
+  function $(id){ return document.getElementById(id); }
+  var form = $("form"), input = $("input"), fetchBtn = $("fetchBtn"), exampleBtn = $("exampleBtn"),
+      errorMsg = $("errorMsg"), result = $("result"), preview = $("preview"),
+      rThumb = $("rThumb"), thumbPh = $("thumbPh"), pBadge = $("pBadge"), pType = $("pType"),
+      rTitle = $("rTitle"), rSub = $("rSub"), validPillText = $("validPillText"),
+      dlBtn = $("dlBtn"), dlLabel = $("dlLabel"), directBtn = $("directBtn"),
+      copyBtn = $("copyBtn"), openBtn = $("openBtn"), dlStatus = $("dlStatus"),
+      saveGuide = $("saveGuide"), guideTitle = $("guideTitle"), guideSteps = $("guideSteps"),
+      toast = $("toast"), recentList = $("recentList"), recentEmpty = $("recentEmpty"),
+      clearBtn = $("clearRecent");
+  var toastTimer = null;
+  var selectedQuality = "HD 1080p · MP4";
+  var current = null;
+  var recent = [];
+  try { recent = JSON.parse(localStorage.getItem("yt-recent") || "[]") || []; } catch(e){ recent = []; }
+  var SAVE_STEPS = [
+    "Open the video on YouTube and check that it plays.",
+    "Copy the link again from Share \u2192 Copy link and paste it here.",
+    "Try 360p or MP3 — those work more often when HD is blocked.",
+    "If it still fails, YouTube may need a signed-in session for this video — try a different video."
+  ];
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2600);
+  }
+  function showError(msg){ errorMsg.textContent = msg; errorMsg.classList.add("show"); }
+  function clearError(){ errorMsg.classList.remove("show"); errorMsg.textContent = ""; }
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]; });
+  }
+
+  /* Quality pills */
+  document.querySelectorAll("#qualities .q").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll("#qualities .q").forEach(function(b){ b.classList.remove("active"); });
+      btn.classList.add("active");
+      selectedQuality = btn.getAttribute("data-q");
+      if (current) dlLabel.textContent = "Download · " + wantedQualityLabel();
+    });
+  });
+  exampleBtn.addEventListener("click", function(){
+    input.value = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+    input.focus();
+    form.dispatchEvent(new Event("submit", { cancelable: true }));
+  });
+
+  /* YouTube-only link detection */
+  function detect(raw){
+    var u;
+    try { u = new URL(raw); } catch(e){ return { error: "That doesn't look like a complete link. Copy the full link from the YouTube app's Share button and try again." }; }
+    if (!/^https?:$/.test(u.protocol)) return { error: "The link should start with https:// — copy it again from the app." };
+    var host = u.hostname.replace(/^www\.|^m\.|^music\./, "").toLowerCase();
+    var path = u.pathname;
+    if (host === "youtube.com" || host === "youtu.be"){
+      var id = null, type = "Video";
+      if (host === "youtu.be"){ id = path.split("/").filter(Boolean)[0]; }
+      else if (path.indexOf("/shorts/") === 0){ id = path.split("/")[2]; type = "Short"; }
+      else if (path.indexOf("/embed/") === 0){ id = path.split("/")[2]; }
+      else if (path.indexOf("/live/") === 0){ id = path.split("/")[2]; type = "Video"; }
+      else { id = u.searchParams.get("v"); }
+      if (!id) return { error: "This YouTube link has no video in it. Open the video, tap Share \u2192 Copy link, and paste that." };
+      return { platform:"youtube", type:type, id:id };
+    }
+    return { error: "This site downloads YouTube videos only — paste a youtube.com or youtu.be link." };
+  }
+
+  function fmtDuration(sec){
+    if (!sec || sec <= 0) return "";
+    sec = Math.floor(sec);
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function fetchWithTimeout(url, options, ms){
+    var controller = ("AbortController" in window) ? new AbortController() : null;
+    var timer = null;
+    if (controller){
+      options = options || {};
+      options.signal = controller.signal;
+      timer = setTimeout(function(){ controller.abort(); }, ms || 25000);
+    }
+    return fetch(url, options).then(function(res){
+      if (timer) clearTimeout(timer);
+      return res;
+    }, function(err){
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  /* Metadata: Piped /streams gives title + thumbnail + duration. A failed
+     metadata call never blocks the download — it just means no title. */
+  var PIPED_INSTANCES = [
+    "https://pipedapi.ducks.party",
+    "https://api.piped.private.coffee",
+    "https://pipedapi.kavin.rocks",
+    "https://pipedapi.leptons.xyz",
+    "https://pipedapi.adminforge.de",
+    "https://pipedapi.nosebs.ru",
+    "https://piped-api.privacy.com.de",
+    "https://api.piped.yt",
+    "https://pipedapi.drgns.space",
+    "https://pipedapi.owo.si",
+    "https://pipedapi.reallyaweso.me",
+    "https://pipedapi.darkness.services",
+    "https://pipedapi.orangenet.cc",
+    "https://piped-api.codespace.cz",
+    "https://pipedapi-libre.kavin.rocks"
+  ];
+  var PIPED_QUALITY_RANK = ["1080p", "720p", "480p", "360p", "240p", "144p"];
+  var lastServedQuality = null;
+  var lastFetchError = null;
+
+  function fetchYouTubeMeta(videoId){
+    var tries = PIPED_INSTANCES.slice(0, 3).map(function(base){
+      return fetchWithTimeout(base + "/streams/" + videoId, { method:"GET", headers:{ "Accept":"application/json" } }, 8000)
+        .then(function(res){ if (!res.ok) throw new Error("Piped HTTP " + res.status); return res.json(); })
+        .then(function(json){
+          if (!json || !json.title) throw new Error("Piped returned no title");
+          return { title: json.title, thumb: json.thumbnailUrl || "", duration: json.duration || 0 };
+        });
+    });
+    return Promise.any(tries);
+  }
+
+  var fetchToken = 0;
+  var metaPending = false;
+  function updateResultMeta(meta){
+    if (!meta) return;
+    if (meta.thumb){ rThumb.src = meta.thumb; rThumb.style.display = ""; thumbPh.style.display = "none"; }
+    if (meta.title) rTitle.textContent = meta.title;
+    else rTitle.textContent = "YouTube video";
+    if (meta.duration && rSub.textContent.indexOf("Duration") === -1){
+      rSub.innerHTML += " \u00b7 Duration: <b>" + fmtDuration(meta.duration) + "</b>";
+    }
+  }
+
+  function renderResult(){
+    pBadge.textContent = "YouTube";
+    pType.textContent = current.type;
+    rThumb.removeAttribute("src"); rThumb.style.display = "none"; thumbPh.style.display = "";
+    rTitle.textContent = metaPending ? "Loading video details\u2026" : "YouTube video";
+    rSub.innerHTML = "Platform: <b>YouTube</b> \u00b7 Type: <b>" + current.type + "</b>" + (current.id ? " \u00b7 ID: <b>" + escapeHtml(String(current.id)) + "</b>" : "");
+    validPillText.textContent = "Link checked";
+    openBtn.href = current.url;
+    directBtn.style.display = "none";
+    directBtn.removeAttribute("href");
+    saveGuide.classList.remove("show");
+    setDlStatus("", "");
+    dlBtn.disabled = false;
+    dlLabel.textContent = "Download \u00b7 " + wantedQualityLabel();
+    result.classList.add("show");
+  }
+
+  function setDlStatus(kind, msg){
+    dlStatus.className = "dl-status" + (kind ? " show " + kind : "");
+    dlStatus.textContent = msg || "";
+  }
+  function showSaveGuide(){
+    guideTitle.textContent = "Save this video (" + selectedQuality + ")";
+    guideSteps.innerHTML = "";
+    SAVE_STEPS.forEach(function(step){
+      var li = document.createElement("li"); li.textContent = step; guideSteps.appendChild(li);
+    });
+    saveGuide.classList.add("show");
+    saveGuide.scrollIntoView({ behavior:"smooth", block:"nearest" });
+  }
+
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    clearError();
+    toast.classList.remove("show"); clearTimeout(toastTimer);
+    var raw = input.value.trim();
+    if (!raw){ showError("Paste a video link first — copy it from the YouTube app's Share button."); input.focus(); return; }
+    var d = detect(raw);
+    if (d.error){ showError(d.error); result.classList.remove("show"); return; }
+    var myToken = ++fetchToken;
+    current = { platform:"youtube", type:d.type, id:d.id, url:raw, meta:null };
+    metaPending = true;
+    renderResult();
+    result.scrollIntoView({ behavior:"smooth", block:"nearest" });
+    fetchYouTubeMeta(d.id).then(function(meta){
+      if (myToken !== fetchToken) return;
+      metaPending = false;
+      if (!meta){ rTitle.textContent = "YouTube video"; return; }
+      current.meta = meta;
+      updateResultMeta(meta);
+    }).catch(function(){
+      if (myToken !== fetchToken) return;
+      metaPending = false;
+      rTitle.textContent = "YouTube video";
+    });
+  });
+
+  /* --- Download backends (proven chain from the main downloader) --- */
+  function parseDownloadResult(json){
+    if (json.status === "tunnel" || json.status === "redirect" || json.status === "stream" || json.status === "local-processing"){
+      if (json.url) return json.url;
+      throw new Error("Download service returned no download URL");
+    }
+    if (json.status === "picker" && json.picker && json.picker.length){
+      var videos = json.picker.filter(function(it){ return it.type === "video" && it.url; });
+      var pool = videos.length ? videos : json.picker.filter(function(it){ return it.url; });
+      if (!pool.length) throw new Error("Download service returned no download URL");
+      var qnum = function(it){
+        var s = String(it.quality || it.size || it.label || "");
+        var m = s.match(/(\d{3,4})/);
+        return m ? parseInt(m[1], 10) : 0;
+      };
+      var wantNum = parseInt((wantedQualityLabel().match(/(\d+)/) || [0, 0])[1], 10);
+      var pick = null;
+      for (var i = 0; i < pool.length; i++){ if (qnum(pool[i]) === wantNum){ pick = pool[i]; break; } }
+      if (!pick){ pool.sort(function(a, b){ return qnum(b) - qnum(a); }); pick = pool[0]; }
+      var served = qnum(pick);
+      lastServedQuality = served ? served + "p" : null;
+      return pick.url;
+    }
+    if (json.status === "error"){
+      var code = json.error && json.error.code ? json.error.code : "unknown error";
+      throw new Error("Download service error: " + code);
+    }
+    throw new Error("Download service returned an unexpected response");
+  }
+
+  function postDownload(apiUrl, body){
+    return fetchWithTimeout(apiUrl, {
+        method:"POST",
+        headers:{ "Accept":"application/json", "Content-Type":"application/json" },
+        body: JSON.stringify(body)
+      }, 30000)
+      .then(function(res){
+        return res.json().catch(function(){ return null; }).then(function(json){
+          if (!json) throw new Error("Download service returned an unreadable response (HTTP " + res.status + ")");
+          return json;
+        });
+      })
+      .then(parseDownloadResult);
+  }
+
+  function fetchCobaltDirect(link){
+    var body = { url: link };
+    if (selectedQuality.indexOf("MP3") !== -1){
+      body.downloadMode = "audio";
+      body.audioFormat = "mp3";
+    } else {
+      var q = selectedQuality.match(/(\d+)p/);
+      body.videoQuality = q ? q[1] : "1080";
+    }
+    return postDownload("https://cobalt-api-4453.onrender.com/", body);
+  }
+  function fetchTungstenDirect(link){
+    return postDownload("https://tungsten-7mlu.onrender.com/", { url: link });
+  }
+
+  function fetchYouTubeDirect(link, onStage){
+    if (selectedQuality.indexOf("MP3") !== -1){
+      return fetchCobaltDirect(link).catch(function(e){ lastFetchError = e; if (onStage) onStage("backup"); return fetchPipedDirect(link); });
+    }
+    if (onStage) onStage("servers");
+    return withDeadline(Promise.any([fetchTungstenDirect(link), fetchCobaltDirect(link)]), 10000)
+      .catch(function(err){
+        var errs = (err && err.errors) || [err];
+        lastFetchError = errs[errs.length - 1] || err;
+        for (var i = 0; i < errs.length; i++){
+          var m = String((errs[i] && errs[i].message) || errs[i] || "");
+          if (m.indexOf("error.api.youtube.login") !== -1){ lastFetchError = errs[i]; return Promise.reject(errs[i]); }
+        }
+        if (onStage) onStage("backup");
+        return fetchPipedDirect(link);
+      });
+  }
+
+  function extractYouTubeId(link){
+    var m = link.match(/[?&]v=([A-Za-z0-9_-]{11})/) || link.match(/youtu\.be\/([A-Za-z0-9_-]{11})/);
+    if (m) return m[1];
+    var p = link.match(/\/(?:shorts|embed|live|v)\/([A-Za-z0-9_-]{11})/);
+    return p ? p[1] : null;
+  }
+  function wantedQualityLabel(){
+    var m = selectedQuality.match(/(\d+p)/);
+    return m ? m[1] : "1080p";
+  }
+  function pickMuxedStream(streams, wanted){
+    var muxed = (streams || []).filter(function(s){
+      if (!s || !s.url) return false;
+      if (s.videoOnly) return false;
+      if ((s.quality || "").indexOf("LBRY") === 0) return false;
+      if ((s.url || "").indexOf("odycdn.com") !== -1) return false;
+      var mime = s.mimeType || "";
+      if (mime.indexOf("video/mp4") === -1 && (s.format || "") !== "MPEG_4") return false;
+      return true;
+    });
+    if (!muxed.length) return null;
+    var rank = function(q){ var i = PIPED_QUALITY_RANK.indexOf(q); return i === -1 ? 99 : i; };
+    muxed.sort(function(a, b){ return rank(a.quality) - rank(b.quality); });
+    for (var i = 0; i < muxed.length; i++){ if (muxed[i].quality === wanted) return muxed[i]; }
+    return muxed[0];
+  }
+  function tryPipedInstance(base, videoId){
+    return fetchWithTimeout(base + "/streams/" + videoId, { method:"GET", headers:{ "Accept":"application/json" } }, 8000)
+      .then(function(res){
+        if (!res.ok) throw new Error("Piped HTTP " + res.status);
+        return res.json();
+      })
+      .then(function(json){
+        var pick = pickMuxedStream(json.videoStreams, wantedQualityLabel());
+        if (!pick) throw new Error("Piped returned no downloadable stream");
+        lastServedQuality = pick.quality;
+        return pick.url;
+      });
+  }
+  function fetchPipedDirect(link){
+    if (selectedQuality.indexOf("MP3") !== -1) return Promise.reject(new Error("Audio-only is not available for YouTube right now"));
+    var videoId = extractYouTubeId(link);
+    if (!videoId) return Promise.reject(new Error("Could not read this YouTube link"));
+    var bases = PIPED_INSTANCES.slice(0, 8);
+    var chain = Promise.reject(new Error("No Piped instance responded"));
+    for (var i = 0; i < bases.length; i += 4){
+      (function(batch){
+        chain = chain.catch(function(){ return Promise.any(batch.map(function(base){ return tryPipedInstance(base, videoId); })); });
+      })(bases.slice(i, i + 4));
+    }
+    return chain;
+  }
+
+  function fmtMB(bytes){
+    if (!bytes && bytes !== 0) return "";
+    if (bytes < 1048576) return Math.round(bytes / 1024) + " KB";
+    return (bytes / 1048576).toFixed(1) + " MB";
+  }
+  function triggerDownload(directUrl, filename, onProgress){
+    var controller = ("AbortController" in window) ? new AbortController() : null;
+    var lastChunkAt = Date.now();
+    var stalled = false;
+    var stallTimer = setInterval(function(){
+      if (Date.now() - lastChunkAt > 30000 && controller){ stalled = true; controller.abort(); }
+    }, 5000);
+    return fetch(directUrl, controller ? { signal: controller.signal } : undefined).then(function(res){
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      var total = parseInt(res.headers.get("Content-Length") || "0", 10) || 0;
+      if (!res.body || !res.body.getReader) return res.blob();
+      var reader = res.body.getReader();
+      var chunks = [], received = 0;
+      function pump(){
+        return reader.read().then(function(r){
+          if (r.done) return new Blob(chunks);
+          lastChunkAt = Date.now();
+          chunks.push(r.value);
+          received += r.value.length;
+          if (onProgress) onProgress(received, total);
+          return pump();
+        });
+      }
+      return pump();
+    }).then(function(blob){
+      clearInterval(stallTimer);
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = filename || "video.mp4";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 10000);
+    }).catch(function(err){
+      clearInterval(stallTimer);
+      if (stalled){ var e = new Error("Download stalled — no data arrived for 30 seconds"); e.name = "StalledError"; throw e; }
+      throw err;
+    });
+  }
+  function withDeadline(promise, ms){
+    return new Promise(function(resolve, reject){
+      var done = false;
+      var timer = setTimeout(function(){
+        if (done) return; done = true;
+        var e = new Error("Download attempt timed out after " + Math.round(ms / 1000) + " seconds");
+        e.name = "AbortError"; reject(e);
+      }, ms);
+      promise.then(function(v){
+        if (done) return; done = true; clearTimeout(timer); resolve(v);
+      }, function(e){
+        if (done) return; done = true; clearTimeout(timer); reject(e);
+      });
+    });
+  }
+
+  /* Download button */
+  dlBtn.addEventListener("click", function(){
+    if (!current || dlBtn.disabled) return;
+    var link = current.url;
+    var oldLabel = dlLabel.textContent;
+    dlBtn.disabled = true;
+    dlLabel.textContent = "Fetching download\u2026";
+    var spin = document.createElement("span"); spin.className = "spinner"; dlBtn.prepend(spin);
+    saveGuide.classList.remove("show");
+    var dlStart = Date.now();
+    var dlStageText = "Fetching the direct download\u2026";
+    var dlTimer = setInterval(function(){
+      var s = Math.floor((Date.now() - dlStart) / 1000);
+      setDlStatus("loading", dlStageText + " (" + s + "s)");
+    }, 1000);
+    var setStage = function(stage){
+      dlStageText = stage === "backup"
+        ? (selectedQuality.indexOf("MP3") !== -1 ? "Trying backup servers\u2026" : wantedQualityLabel() + " isn't available \u2014 downloading at 360p from the backup server, please wait\u2026")
+        : "Trying our servers\u2026";
+    };
+    setDlStatus("loading", dlStageText);
+    var request = fetchYouTubeDirect(link, setStage);
+    request = withDeadline(request, 45000);
+    lastServedQuality = null;
+    lastFetchError = null;
+    var gotUrl = null;
+    request.then(function(directUrl){
+      gotUrl = directUrl;
+      if (dlTimer){ clearInterval(dlTimer); dlTimer = null; }
+      var ext = selectedQuality.indexOf("MP3") !== -1 ? "mp3" : "mp4";
+      var filename = "youtube-" + String(current.id || "video").replace(/[^A-Za-z0-9_-]/g, "") + "-" + selectedQuality.replace(/[^A-Za-z0-9]/g, "") + "." + ext;
+      directBtn.href = directUrl;
+      directBtn.style.display = "";
+      setDlStatus("loading", "Downloading the video file\u2026");
+      return triggerDownload(directUrl, filename, function(received, total){
+        if (total > 0){
+          var pct = Math.min(100, Math.round(received / total * 100));
+          setDlStatus("loading", "Downloading\u2026 " + pct + "% (" + fmtMB(received) + " of " + fmtMB(total) + ")");
+        } else {
+          setDlStatus("loading", "Downloading\u2026 " + fmtMB(received) + " so far");
+        }
+      });
+    }).then(function(){
+      if (dlTimer){ clearInterval(dlTimer); dlTimer = null; }
+      spin.remove(); dlBtn.disabled = false; dlLabel.textContent = oldLabel;
+      validPillText.textContent = "Video found";
+      var okMsg = "Your download has started. If nothing happens, tap \u201cOpen direct file\u201d below.";
+      if (lastServedQuality && lastServedQuality !== wantedQualityLabel()){
+        okMsg = "Your download has started at " + lastServedQuality + " \u2014 " + wantedQualityLabel() + " wasn't available for this video, so this is the best available. If nothing happens, tap \u201cOpen direct file\u201d below.";
+      }
+      setDlStatus("success", okMsg);
+      showToast("Download started");
+      addRecent(current, servedQualityLabel());
+    }).catch(function(err){
+      if (dlTimer){ clearInterval(dlTimer); dlTimer = null; }
+      spin.remove(); dlBtn.disabled = false; dlLabel.textContent = oldLabel;
+      if (err && err.name === "StalledError"){
+        setDlStatus("error", "Download stalled \u2014 the file stopped arriving. Tap \u201cOpen direct file\u201d below to open it in the browser, or tap Download again.");
+        showToast("Download stalled \u2014 try again or open the file");
+        return;
+      }
+      if (gotUrl){
+        setDlStatus("error", "Automatic download was blocked by the browser \u2014 tap \u201cOpen direct file\u201d below to open and save the video.");
+        showToast("Tap \u201cOpen direct file\u201d to save");
+        addRecent(current, servedQualityLabel());
+        return;
+      }
+      var reason = (err && err.name === "AbortError") ? "the download service took too long to respond" : "the download service couldn't fetch this video";
+      var detail = "";
+      if (lastFetchError){
+        var m = String(lastFetchError.message || lastFetchError);
+        if (m.indexOf("error.api.youtube.login") !== -1) m = "YouTube blocked this video \u2014 it needs a signed-in session to download";
+        detail = " (" + m + ")";
+      }
+      setDlStatus("error", "Direct download failed \u2014 " + reason + detail + ". Use the save steps below instead.");
+      showSaveGuide();
+      showToast("Direct download failed \u2014 save steps shown below");
+    });
+  });
+
+  /* Copy link */
+  function copyText(text, msg){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ showToast(msg); }).catch(function(){ fallbackCopy(text, msg); });
+    } else fallbackCopy(text, msg);
+  }
+  function fallbackCopy(text, msg){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); showToast(msg); } catch(e){ showToast("Copy didn't work \u2014 long-press the link to copy it"); }
+    document.body.removeChild(ta);
+  }
+  copyBtn.addEventListener("click", function(){ if (current) copyText(current.url, "Link copied"); });
+
+  /* Recent downloads (saved only in this browser) */
+  function servedQualityLabel(){
+    return (lastServedQuality && lastServedQuality !== wantedQualityLabel()) ? lastServedQuality + " \u00b7 MP4" : selectedQuality;
+  }
+  function saveRecent(){
+    try { localStorage.setItem("yt-recent", JSON.stringify(recent)); } catch(e){}
+  }
+  function addRecent(item, quality){
+    recent = recent.filter(function(r){ return r.url !== item.url; });
+    recent.unshift({ url:item.url, type:item.type, quality:quality || selectedQuality });
+    if (recent.length > 6) recent.pop();
+    saveRecent();
+    renderRecent();
+  }
+  function renderRecent(){
+    recentList.innerHTML = "";
+    recentEmpty.style.display = recent.length ? "none" : "block";
+    clearBtn.style.display = recent.length ? "inline-block" : "none";
+    recent.forEach(function(r, idx){
+      var row = document.createElement("div"); row.className = "recent-item";
+      var main = document.createElement("div");
+      var urlEl = document.createElement("div"); urlEl.className = "r-url"; urlEl.textContent = r.url;
+      var sub = document.createElement("div"); sub.className = "r-sub"; sub.textContent = "YouTube \u00b7 " + r.type + " \u00b7 " + r.quality;
+      main.appendChild(urlEl); main.appendChild(sub);
+      var loadB = document.createElement("button"); loadB.type = "button"; loadB.className = "r-act"; loadB.textContent = "Load";
+      loadB.addEventListener("click", function(){
+        input.value = r.url;
+        form.dispatchEvent(new Event("submit", { cancelable: true }));
+      });
+      var delB = document.createElement("button"); delB.type = "button"; delB.className = "r-act"; delB.textContent = "Remove";
+      delB.addEventListener("click", function(){ recent.splice(idx,1); saveRecent(); renderRecent(); });
+      row.appendChild(main); row.appendChild(loadB); row.appendChild(delB);
+      recentList.appendChild(row);
+    });
+  }
+  clearBtn.addEventListener("click", function(){ recent = []; saveRecent(); renderRecent(); showToast("Recent links cleared"); });
+  renderRecent();
+
+  input.addEventListener("input", function(){
+    clearError();
+    result.classList.remove("show");
+    setDlStatus("", "");
+    toast.classList.remove("show");
+    clearTimeout(toastTimer);
+  });
+})();
+</script>
+</body>
+</html>
